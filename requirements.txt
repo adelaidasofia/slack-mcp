@@ -1,2 +1,2 @@
 fastmcp>=4.2.9
-slack_sdk>=3.49.0
+slack_sdk>=3.51.0
