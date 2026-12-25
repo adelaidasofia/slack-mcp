@@ -1,6 +1,6 @@
 {
   "name": "slack-mcp",
-  "description": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and triple-mode auth (xoxc/xoxp/xoxb).",
+  "description": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and sign-in with a Slack user key or bot key.",
   "version": "0.1.1",
   "author": {
     "name": "Mycelium AI",

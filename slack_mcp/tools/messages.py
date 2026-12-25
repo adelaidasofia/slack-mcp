@@ -1,6 +1,6 @@
 """Message search: search_messages.
 
-search.messages requires a user-scope token (xoxc or xoxp). xoxb tokens
+search.messages requires a user-scope token (xoxp). xoxb tokens
 do not have search permissions; the tool will raise on bot-only workspaces.
 """
 
@@ -29,7 +29,7 @@ def register(mcp) -> None:
         explicit `channel` param is sugar — when provided, prepends
         `in:<channel>` to the query.
 
-        Requires xoxc or xoxp auth (xoxb cannot search). Errors loudly
+        Requires a user key, xoxp (xoxb cannot search). Errors loudly
         with the workspace's actual auth_type if search isn't available.
         """
         start = time.time()
@@ -37,7 +37,7 @@ def register(mcp) -> None:
         if not ws.has_search():
             raise RuntimeError(
                 f"workspace '{ws.alias}' uses {ws.auth_type} auth, which cannot "
-                "use search.messages. Use xoxc (browser session) or xoxp."
+                "use search.messages. Use a user key (xoxp)."
             )
         client = SlackClient(ws)
         full_q = query.strip()
