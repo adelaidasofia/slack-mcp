@@ -17,7 +17,7 @@
 
 > **Read this first: don't sign in with a session copied from your browser.**
 >
-> Earlier versions of this guide showed how to copy the `xoxc` token and `d` cookie out of Slack. That uses Slack addresses that aren't open to apps, and [Slack's developer policy](https://docs.slack.dev/developer-policy/) doesn't allow it. Slack can cancel the sign-in, and the account may belong to your company. We've taken those steps out.
+> Earlier versions of this guide showed how to copy the `xoxc` token and `d` cookie out of Slack. That skips the approval Slack and your admin rely on, and [Slack's developer policy](https://docs.slack.dev/developer-policy/) doesn't allow going around its access controls. Slack can cancel the sign-in, and the account may belong to your company. We've taken those steps out.
 >
 > What you can do instead:
 > - **Use Slack's own connection** through one of the apps Slack lists as partners: [Slack MCP server](https://docs.slack.dev/ai/slack-mcp-server/).

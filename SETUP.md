@@ -40,6 +40,8 @@ SLACK_WORKSPACES=acme,studio
 SLACK_PRIMARY_WORKSPACE=acme
 ```
 
+Only one workspace? Delete the `STUDIO` lines and leave `SLACK_WORKSPACES=acme`.
+
 The alias is what you pass to tools as the `workspace` param. Lowercase, no spaces. Examples: `acme`, `studio`, `personal`.
 
 ## 4. Verify
@@ -88,7 +90,7 @@ read channel #general in acme     # newest 50 messages, vault-exported
 
 ## Troubleshooting
 
-- **`invalid_auth` on healthcheck.** Slack no longer accepts the key (it was revoked, or the app was removed). Install the app again and copy the new key, step 2.
+- **`invalid_auth` on healthcheck.** Slack no longer accepts the key (it was revoked, or the app was removed). Install the app again and copy the new key (step 2, points 4 to 6).
 - **`missing_scope` on a tool.** A permission is missing. Add it to your app and install it again.
 - **Channel not found.** Channel names are case-sensitive in Slack. Try `search_channels` to find the right name.
 - **`search.messages` errors with auth_type bot.** xoxb tokens cannot search. Switch the workspace to a user key (xoxp).

@@ -1,6 +1,6 @@
 """Message search: search_messages.
 
-search.messages requires a user-scope token (xoxc or xoxp). xoxb tokens
+search.messages requires a user-scope token (xoxp). xoxb tokens
 do not have search permissions; the tool will raise on bot-only workspaces.
 """
 

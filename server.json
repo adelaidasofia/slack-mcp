@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.adelaidasofia/slack-mcp",
   "title": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, a",
-  "description": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and triple-mode\u2026",
+  "description": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and sign-in\u2026",
   "version": "0.1.1",
   "repository": {
     "url": "https://github.com/adelaidasofia/slack-mcp",
@@ -16,15 +16,7 @@
       "transport": {
         "type": "stdio"
       },
-      "fileSha256": "60e7eb6a643d6eb1d1e6fae7518eaa88dc0ef9f4614eb9977c36c7f1d1feab41",
-      "environmentVariables": [
-        {
-          "name": "SLACK_XOXC_TOKEN",
-          "description": "A user key (xoxp) from an app you create in your own Slack, steps in SETUP.md",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
+      "fileSha256": "60e7eb6a643d6eb1d1e6fae7518eaa88dc0ef9f4614eb9977c36c7f1d1feab41"
     }
   ]
 }

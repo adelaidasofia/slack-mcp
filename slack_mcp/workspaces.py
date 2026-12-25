@@ -125,7 +125,7 @@ class WorkspaceRegistry:
         prefix = f"SLACK_WORKSPACE_{upper}_"
         auth_type = os.environ.get(prefix + "TYPE", "").strip().lower()
         if auth_type not in ("xoxc", "xoxp", "xoxb"):
-            return f"workspace '{alias}': missing or invalid {prefix}TYPE (need xoxc|xoxp|xoxb)"
+            return f"workspace '{alias}': missing or invalid {prefix}TYPE (use xoxp or xoxb, steps in SETUP.md)"
         token = os.environ.get(prefix + "TOKEN", "").strip()
         if not token:
             return f"workspace '{alias}': missing {prefix}TOKEN"

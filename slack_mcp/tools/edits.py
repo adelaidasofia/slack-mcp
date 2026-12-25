@@ -45,8 +45,8 @@ def register(mcp) -> None:
                            workspace: str | None = None) -> dict[str, Any]:
         """Delete one of your own messages.
 
-        Calls chat.delete with (channel, ts). xoxc user tokens can delete
-        their OWN messages without special scopes. Returns ok=True on
+        Calls chat.delete with (channel, ts). A user key (xoxp) with
+        chat:write can delete your OWN messages. Returns ok=True on
         success. message_not_found is treated as a soft success
         (already-deleted or wrong ts).
 
