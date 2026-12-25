@@ -9,28 +9,26 @@ pip3 install --break-system-packages -r requirements.txt
 cp .env.example .env
 ```
 
-## 2. Extract Slack browser-session tokens (xoxc + xoxd)
+## 2. Create a user key in Slack
 
-The default and most-capable auth path. Repeat for each workspace.
+Repeat for each workspace. Your Slack admin may need to approve the app. Don't copy a session from your browser: [Slack's developer policy](https://docs.slack.dev/developer-policy/) doesn't allow it.
 
-1. Open Slack in your browser. Log into the workspace you want to add.
-2. Open DevTools (Cmd+Option+I on Mac, Ctrl+Shift+I elsewhere).
-3. **Get the `xoxc` token:**
-   - Go to the **Network** tab.
-   - Filter for `client.boot` or `users.info`.
-   - Click any matching request → the **Headers** panel.
-   - Scroll to `Form Data` (or look at the request payload).
-   - Find the `token` field — value starts with `xoxc-...`. Copy it.
-   - Alternative: open the **Sources** tab → `(no domain)` → `app.slack.com` → search the source for `xoxc-`. The first match is your token.
-4. **Get the `xoxd` cookie:**
-   - Go to the **Application** tab (Chrome) or **Storage** tab (Firefox).
-   - Expand **Cookies** → `https://app.slack.com` (or `https://<workspace>.slack.com`).
-   - Find the cookie named `d` — value starts with `xoxd-...`. Copy it.
-5. Paste both into `~/.claude/slack-mcp/.env`:
+1. Go to https://api.slack.com/apps → **Create New App** → From scratch.
+2. Name your app, pick the workspace.
+3. **OAuth & Permissions** → add user-token scopes:
+   - `channels:history`, `channels:read`, `channels:write`
+   - `groups:history`, `groups:read`, `groups:write`
+   - `im:history`, `im:read`, `im:write`
+   - `mpim:history`, `mpim:read`, `mpim:write`
+   - `chat:write`, `reactions:write`
+   - `search:read` (paid Slack plans only)
+   - `users:read`, `users:read.email`
+4. **Install to Workspace** → approve.
+5. Copy the **User OAuth Token** (starts with `xoxp-`).
+6. In `.env`:
    ```
-   SLACK_WORKSPACE_ONDE_TYPE=xoxc
-   SLACK_WORKSPACE_ONDE_TOKEN=xoxc-...   # the token from step 3
-   SLACK_WORKSPACE_ONDE_COOKIE=xoxd-...  # the d cookie from step 4
+   SLACK_WORKSPACE_ACME_TYPE=xoxp
+   SLACK_WORKSPACE_ACME_TOKEN=xoxp-...
    ```
 
 ## 3. Configure aliases
@@ -38,11 +36,11 @@ The default and most-capable auth path. Repeat for each workspace.
 In `.env`, list every workspace you've configured under `SLACK_WORKSPACES`:
 
 ```
-SLACK_WORKSPACES=onde,mycelium
-SLACK_PRIMARY_WORKSPACE=onde
+SLACK_WORKSPACES=acme,studio
+SLACK_PRIMARY_WORKSPACE=acme
 ```
 
-The alias is what you pass to tools as the `workspace` param. Lowercase, no spaces. Examples: `onde`, `mycelium`, `personal`, `clientx`.
+The alias is what you pass to tools as the `workspace` param. Lowercase, no spaces. Examples: `acme`, `studio`, `personal`.
 
 ## 4. Verify
 
@@ -84,37 +82,14 @@ In a Claude Code session:
 ```
 list workspaces                  # should return your aliases + primary
 healthcheck                       # auth.test per workspace, returns user/team
-list channels in onde             # paginated channel list
-read channel #general in onde     # newest 50 messages, vault-exported
+list channels in acme             # paginated channel list
+read channel #general in acme     # newest 50 messages, vault-exported
 ```
-
-## Alternative auth: xoxp (User OAuth)
-
-If you don't want occasional re-extraction:
-
-1. Go to https://api.slack.com/apps → **Create New App** → From scratch.
-2. Name your app, pick the workspace.
-3. **OAuth & Permissions** → add user-token scopes:
-   - `channels:history`, `channels:read`, `channels:write`
-   - `groups:history`, `groups:read`, `groups:write`
-   - `im:history`, `im:read`, `im:write`
-   - `mpim:history`, `mpim:read`, `mpim:write`
-   - `chat:write`, `reactions:write`
-   - `search:read` (paid Slack plans only)
-   - `users:read`, `users:read.email`
-4. **Install to Workspace** → approve.
-5. Copy the **User OAuth Token** (starts with `xoxp-`).
-6. In `.env`:
-   ```
-   SLACK_WORKSPACE_ONDE_TYPE=xoxp
-   SLACK_WORKSPACE_ONDE_TOKEN=xoxp-...
-   ```
-   No cookie needed for xoxp.
 
 ## Troubleshooting
 
-- **`invalid_auth` on healthcheck.** The cookie or token has been invalidated (logged out, password change, or session expiry). Re-extract per step 2.
-- **`missing_scope` on a tool.** xoxp only — install scope is missing. Re-add scopes to your app and re-install.
+- **`invalid_auth` on healthcheck.** Slack no longer accepts the key (it was revoked, or the app was removed). Install the app again and copy the new key, step 2.
+- **`missing_scope` on a tool.** A permission is missing. Add it to your app and install it again.
 - **Channel not found.** Channel names are case-sensitive in Slack. Try `search_channels` to find the right name.
-- **`search.messages` errors with auth_type bot.** xoxb tokens cannot search. Switch the workspace to xoxc or xoxp.
+- **`search.messages` errors with auth_type bot.** xoxb tokens cannot search. Switch the workspace to a user key (xoxp).
 - **Vault export not appearing.** Check `SLACK_MCP_VAULT_PATH` matches your vault root. Default is `~/Documents/Vault`; override in `.env` if your vault lives elsewhere.

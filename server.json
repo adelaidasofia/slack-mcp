@@ -20,7 +20,7 @@
       "environmentVariables": [
         {
           "name": "SLACK_XOXC_TOKEN",
-          "description": "Extracted via browser dev tools (or xoxb for bot auth)",
+          "description": "A user key (xoxp) from an app you create in your own Slack, steps in SETUP.md",
           "isRequired": true,
           "isSecret": true
         }

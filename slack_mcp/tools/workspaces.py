@@ -42,7 +42,7 @@ def register(mcp) -> None:
         For each workspace, calls auth.test. Returns user_id and team domain on
         success, or error code on failure. Does not retry. A failed auth.test
         means the token has been invalidated (logout, password change, app
-        revoke) and needs re-extraction per SETUP.md.
+        revoke) and needs a new key, see SETUP.md.
         """
         start = time.time()
         results = {}

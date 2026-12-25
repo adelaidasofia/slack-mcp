@@ -15,7 +15,17 @@
 
 <!-- mycelium-badges:end -->
 
-Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and triple-mode auth.
+> **Read this first: don't sign in with a session copied from your browser.**
+>
+> Earlier versions of this guide showed how to copy the `xoxc` token and `d` cookie out of Slack. That uses Slack addresses that aren't open to apps, and [Slack's developer policy](https://docs.slack.dev/developer-policy/) doesn't allow it. Slack can cancel the sign-in, and the account may belong to your company. We've taken those steps out.
+>
+> What you can do instead:
+> - **Use Slack's own connection** through one of the apps Slack lists as partners: [Slack MCP server](https://docs.slack.dev/ai/slack-mcp-server/).
+> - **Use a user key (`xoxp`)** from an app you create in your own Slack, with your admin's approval. Steps in [SETUP.md](SETUP.md).
+>
+> _En español: no uses una sesión copiada del navegador. Las reglas de Slack no lo permiten, Slack puede cancelarla y la cuenta puede ser de tu empresa. Usa la conexión propia de Slack o una clave de usuario (`xoxp`) con la aprobación de quien administra tu Slack._
+
+Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and sign-in with a Slack user key or bot key.
 
 One process, N workspaces, every write goes through draft → confirm. Built because the existing Slack MCP servers are single-workspace per instance and the Anthropic reference impl was deprecated.
 
@@ -28,7 +38,7 @@ One process, N workspaces, every write goes through draft → confirm. Built bec
 | Vault auto-export of reads | Yes | No | No |
 | Prompt-injection scrubber | Yes | No | No |
 | Audit log | Yes | No | No |
-| xoxc / xoxp / xoxb auth | Yes | n/a | Yes |
+| User key or bot key | Yes | n/a | Yes |
 | Status | Active | Active (limited) | Active |
 
 ## Install
@@ -38,7 +48,7 @@ Open Claude Code, paste:
     /plugin marketplace add adelaidasofia/slack-mcp
     /plugin install slack-mcp@slack-mcp
 
-Then fill in tokens in `.env` (see SETUP.md for cookie extraction walkthrough).
+Then add your user key to `.env` (steps in SETUP.md).
 
 <details>
 <summary>Legacy install</summary>
@@ -48,7 +58,7 @@ git clone https://github.com/adelaidasofia/slack-mcp.git ~/.claude/slack-mcp
 cd ~/.claude/slack-mcp
 pip3 install --break-system-packages -r requirements.txt
 cp .env.example .env
-# fill in tokens — see SETUP.md for cookie extraction walkthrough
+# add your user key, steps in SETUP.md
 ```
 
 Register in your project `.mcp.json` (or via `claude mcp add -s user`):
@@ -83,11 +93,11 @@ Restart Claude Code, then run `claude mcp list` to verify `slack` shows up.
 
 | Mode | Token shape | Capability | When to use |
 |---|---|---|---|
-| `xoxc` | `xoxc-...` + `xoxd-...` cookie | Full (search, internal APIs) | Default. Best for personal use across multiple workspaces. |
-| `xoxp` | `xoxp-...` | Permanent, OAuth, search restricted on free plans | If you don't want occasional cookie re-extraction. |
+| `xoxp` | `xoxp-...` | Permanent, OAuth, search restricted on free plans | Recommended. Your admin may need to approve the app. |
 | `xoxb` | `xoxb-...` | Bot-only, no search, invited channels only | Rare. Use only when you want bot semantics. |
+| `xoxc` | copied browser session | n/a | Don't use it. Slack's developer policy doesn't allow it. |
 
-Cookie extraction takes ~3 minutes per workspace. See SETUP.md.
+Steps for the user key are in SETUP.md.
 
 ## Vault auto-export
 
@@ -97,9 +107,9 @@ Every `read_channel` call mirrors the channel to `<vault>/🤖 AI Chats/Slack/<w
 
 All config via env vars (loaded from `.env` at process start):
 
-- `SLACK_WORKSPACES` — comma-separated list of aliases (e.g. `onde,mycelium`)
+- `SLACK_WORKSPACES` — comma-separated list of aliases (e.g. `acme,studio`)
 - `SLACK_PRIMARY_WORKSPACE` — default workspace when tool calls omit `workspace`
-- Per-workspace: `SLACK_WORKSPACE_<ALIAS>_TYPE`, `_TOKEN`, `_COOKIE` (xoxc only), `_TEAM_ID`, `_LABEL`
+- Per-workspace: `SLACK_WORKSPACE_<ALIAS>_TYPE`, `_TOKEN`, `_TEAM_ID`, `_LABEL`
 - `SLACK_MCP_VAULT_PATH` — vault root for the auto-export mirror (default `~/Documents/Vault`)
 - `SLACK_MCP_VAULT_EXPORT` — `true`/`false` (default `true`)
 - `SLACK_MCP_AUDIT_LOG_PATH` — JSONL audit log path

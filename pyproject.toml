@@ -1,7 +1,7 @@
 [project]
 name = "slack-mcp"
 version = "0.1.1"
-description = "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and triple-mode auth (xoxc/xoxp/xoxb)."
+description = "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and sign-in with a Slack user key or bot key."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

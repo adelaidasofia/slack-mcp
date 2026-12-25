@@ -1,9 +1,10 @@
 """Multi-workspace registry with triple-mode auth.
 
-Each workspace is identified by a short alias (`onde`, `mycelium`) and
+Each workspace is identified by a short alias (`acme`, `studio`) and
 backed by ONE of three auth modes:
 
-  - xoxc: browser-session token from Slack web cookies (highest capability)
+  - xoxc: copied browser session. Slack's developer policy doesn't allow it, so
+            don't set up new workspaces this way. Existing ones still load;
             requires both SLACK_WORKSPACE_<ALIAS>_TOKEN (xoxc-...) and
             SLACK_WORKSPACE_<ALIAS>_COOKIE (xoxd-... d cookie value)
   - xoxp: user OAuth token (permanent, slightly less capable on free plans)
@@ -17,16 +18,15 @@ session is picked up on next list_workspaces call after a server reload.
 
 Format (in .env):
 
-    SLACK_WORKSPACES=onde,mycelium
-    SLACK_PRIMARY_WORKSPACE=onde
+    SLACK_WORKSPACES=acme,studio
+    SLACK_PRIMARY_WORKSPACE=acme
 
-    SLACK_WORKSPACE_ONDE_TYPE=xoxc
-    SLACK_WORKSPACE_ONDE_TOKEN=xoxc-...
-    SLACK_WORKSPACE_ONDE_COOKIE=xoxd-...
-    SLACK_WORKSPACE_ONDE_TEAM_ID=T0123456
+    SLACK_WORKSPACE_ACME_TYPE=xoxp
+    SLACK_WORKSPACE_ACME_TOKEN=xoxp-...
+    SLACK_WORKSPACE_ACME_TEAM_ID=T0123456
 
-    SLACK_WORKSPACE_MYCELIUM_TYPE=xoxp
-    SLACK_WORKSPACE_MYCELIUM_TOKEN=xoxp-...
+    SLACK_WORKSPACE_STUDIO_TYPE=xoxp
+    SLACK_WORKSPACE_STUDIO_TOKEN=xoxp-...
 """
 
 from __future__ import annotations
@@ -99,7 +99,7 @@ class WorkspaceRegistry:
         if not aliases_csv:
             registry.errors.append(
                 "SLACK_WORKSPACES not set. Edit ~/.claude/slack-mcp/.env "
-                "(see SETUP.md for cookie extraction)."
+                "(steps in SETUP.md)."
             )
             return registry
         primary = os.environ.get("SLACK_PRIMARY_WORKSPACE", "").strip().lower() or None

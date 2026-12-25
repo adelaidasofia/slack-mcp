@@ -3,7 +3,7 @@
   "name": "slack-mcp",
   "display_name": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, a",
   "version": "0.1.1",
-  "description": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and triple-mode auth (xoxc/xoxp/xoxb).",
+  "description": "Multi-workspace Slack MCP server with draft+confirm safety, vault auto-export, and sign-in with a Slack user key or bot key.",
   "author": {
     "name": "adelaidasofia",
     "url": "https://github.com/adelaidasofia"
@@ -48,8 +48,8 @@
   "user_config": {
     "slack_xoxc_token": {
       "type": "string",
-      "title": "Slack xoxc browser cookie",
-      "description": "Extracted via browser dev tools (or xoxb for bot auth)",
+      "title": "Slack key",
+      "description": "A user key (xoxp) from an app you create in your own Slack, steps in SETUP.md",
       "required": true,
       "sensitive": true
     }
