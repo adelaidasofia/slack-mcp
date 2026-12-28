@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Contributors" }]
 dependencies = [
-    "fastmcp>=4.2.9",
+    "fastmcp>=4.2.10",
     "slack_sdk>=3.51.0",
 ]
 
